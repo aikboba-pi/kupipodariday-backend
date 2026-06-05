@@ -9,7 +9,7 @@ export class SigninUserDto {
     maxLength: 64,
   })
   @IsString()
-  @IsNotEmpty()
+  @IsNotEmpty({ message: 'Имя пользователя обязательно' })
   @MinLength(1)
   @MaxLength(64)
   username: string;
@@ -20,7 +20,7 @@ export class SigninUserDto {
     minLength: 2,
   })
   @IsString()
-  @IsNotEmpty()
+  @IsNotEmpty({ message: 'Пароль обязателен' })
   @MinLength(2)
   password: string;
 }

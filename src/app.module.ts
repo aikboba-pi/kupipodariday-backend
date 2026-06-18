@@ -4,6 +4,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { User } from './modules/users/entities/user.entity';
+import { WishesModule } from './modules/wishes/wishes.module';
+import { WishlistsModule } from './modules/wishlists/wishlists.module';
+import { OffersModule } from './modules/offers/offers.module';
 
 @Module({
   imports: [
@@ -22,6 +25,9 @@ import { User } from './modules/users/entities/user.entity';
     }),
     AuthModule,
     UsersModule,
+    WishesModule,
+    WishlistsModule,
+    OffersModule,
   ],
 })
 export class AppModule {}

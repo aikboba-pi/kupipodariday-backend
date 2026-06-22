@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 
-export class UserProfileResponseDto {
+export class UserProfileDto {
   @ApiProperty({
     example: 5,
     description: 'Уникальный идентификатор пользователя',

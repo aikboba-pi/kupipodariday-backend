@@ -10,7 +10,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 
-import { UserPublicProfileDto } from '../../users/dto/user-public-profile.dto';
+import { UserPublicProfileResponseDto } from '../../users/dto/user-public-profile-response.dto';
 import { WishPartialDto } from './wish-partial.dto';
 
 export class WishlistDto {
@@ -36,10 +36,10 @@ export class WishlistDto {
   @IsNotEmpty()
   image: string;
 
-  @ApiProperty({ type: () => UserPublicProfileDto })
+  @ApiProperty({ type: () => UserPublicProfileResponseDto })
   @ValidateNested()
-  @Type(() => UserPublicProfileDto)
-  owner: UserPublicProfileDto;
+  @Type(() => UserPublicProfileResponseDto)
+  owner: UserPublicProfileResponseDto;
 
   @ApiProperty({ type: () => [WishPartialDto] })
   @IsArray()

@@ -12,7 +12,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 
-import { UserPublicProfileDto } from '../../users/dto/user-public-profile.dto';
+import { UserPublicProfileResponseDto } from '../../users/dto/user-public-profile-response.dto';
 import { OfferDto } from '../../offers/dto/offer.dto';
 
 export class WishDto {
@@ -64,10 +64,10 @@ export class WishDto {
   @MaxLength(1024)
   description: string;
 
-  @ApiProperty({ type: () => UserPublicProfileDto })
+  @ApiProperty({ type: () => UserPublicProfileResponseDto })
   @ValidateNested()
-  @Type(() => UserPublicProfileDto)
-  owner: UserPublicProfileDto;
+  @Type(() => UserPublicProfileResponseDto)
+  owner: UserPublicProfileResponseDto;
 
   @ApiProperty({ type: () => [OfferDto] })
   @IsArray()

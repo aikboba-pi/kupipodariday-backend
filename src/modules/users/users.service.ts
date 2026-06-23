@@ -1,21 +1,46 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { ILike, Repository } from 'typeorm';
 import { User } from './entities/user.entity';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserPublicProfileResponseDto } from './dto/user-public-profile-response.dto';
 import { plainToInstance } from 'class-transformer';
 import { WishesService } from '../wishes/wishes.service';
-import { UserWishesDto } from './dto/user-wishes.dto';
+import { UserProfileResponseDto } from './dto/user-profile-response.dto';
 
 @Injectable()
 export class UsersService {
   constructor(
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
-    private readonly wishesService: WishesService,
   ) {}
+
+  private mapToUserProfileResponseDto(user: User): UserProfileResponseDto {
+    return {
+      id: user.id,
+      username: user.username,
+      about: user.about,
+      avatar: user.avatar,
+      email: user.email,
+      createdAt: user.createdAt,
+      updatedAt: user.updatedAt,
+    };
+  }
+
+  async findMany(query: string): Promise<UserProfileResponseDto[]> {
+    const users = await this.userRepository.find({
+      where: [
+        { username: ILike(`%${query}%`) },
+        { email: ILike(`%${query}%`) },
+      ],
+      order: {
+        id: 'ASC',
+      },
+    });
+
+    return users.map((user) => this.mapToUserProfileResponseDto(user));
+  }
 
   findByUsername(username: string) {
     return this.userRepository.findOne({

@@ -6,6 +6,7 @@ import {
   UseGuards,
   Req,
   Param,
+  Post,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -14,13 +15,13 @@ import {
   ApiBearerAuth,
   ApiBody,
 } from '@nestjs/swagger';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard'; // Путь зависит от вашей структуры
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { UsersService } from './users.service';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserProfileResponseDto } from './dto/user-profile-response.dto';
-import { Wish } from '../wishes/entities/wish.entity';
 import { WishesService } from '../wishes/wishes.service';
 import { UserPublicProfileResponseDto } from './dto/user-public-profile-response.dto';
+import { FindUsersDto } from './dto/find-users.dto';
 
 @ApiTags('users')
 @ApiBearerAuth()
@@ -91,5 +92,19 @@ export class UsersController {
   async getOwnWishes(@Req() req) {
     // В req.user попадают данные из JWT стратегии после валидации
     return this.wishesService.findAllByUserId(req.user.id);
+  }
+
+  @Post('find')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Найти пользователей по username или email' })
+  @ApiResponse({
+    status: 201,
+    type: [UserProfileResponseDto],
+  })
+  async findMany(
+    @Body() findUsersDto: FindUsersDto,
+  ): Promise<UserProfileResponseDto[]> {
+    return this.usersService.findMany(findUsersDto.query);
   }
 }

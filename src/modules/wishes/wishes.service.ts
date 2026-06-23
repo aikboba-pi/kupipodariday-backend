@@ -60,4 +60,11 @@ export class WishesService {
       ...updateWishDto,
     });
   }
+
+  async findAllByUserId(userId: number): Promise<Wish[]> {
+    return this.wishRepository.find({
+      where: { owner: { id: userId } },
+      relations: ['owner'],
+    });
+  }
 }

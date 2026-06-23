@@ -8,6 +8,6 @@ import { WishesController } from './wishes.controller';
   imports: [TypeOrmModule.forFeature([Wish])],
   providers: [WishesService],
   controllers: [WishesController],
-  exports: [TypeOrmModule],
+  exports: [TypeOrmModule, WishesService],
 })
 export class WishesModule {}
